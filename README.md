@@ -1,13 +1,13 @@
-# adizanga.dev
+# adizanga.ch
 
 Plain static site — no build step, no dependencies.
 
 ```
 .
 ├── index.html      # homepage (full viewport, no scroll)
-├── projects.html   # project grid
+├── projects.html   # project list
 ├── css/style.css   # all styles (light + dark via prefers-color-scheme)
-├── js/main.js      # footer year + active nav link
+├── js/main.js      # footer year, active nav link, theme toggle
 └── favicon.svg
 ```
 
@@ -18,16 +18,14 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Or just open `index.html` directly in a browser.
+Or open `index.html` directly in a browser.
 
 ## Customize
 
-- **Links / name / tagline:** `index.html` and the header block of `projects.html`.
-- **Blog:** `https://blog.adizanga.dev` — also in `.nav-external` links.
+- **Name / tagline:** the `.home-content` block in `index.html`.
+- **Blog:** `https://blog.adizanga.ch` — the `.nav-external` link in both pages.
 - **GitHub / LinkedIn:** the `.icon-link` anchors in both pages.
-- **Projects:** duplicate an `<article class="project-card">` block in `projects.html`.
-- **Colors / spacing:** the `:root` tokens at the top of `css/style.css`.
-
+- **Projects:** duplicate one `<li class="project">` row in `projects.html`.
 - **Colors / spacing:** the `:root` tokens at the top of `css/style.css`.
 
 ## Theme toggle
@@ -40,7 +38,7 @@ choice in `localStorage` under the key `theme`. Precedence:
 2. OS/browser `prefers-color-scheme`
 3. light
 
-To go back to following the OS, remove the `theme` key:
+To go back to following the OS, remove the key:
 
 ```js
 localStorage.removeItem("theme");
@@ -49,6 +47,6 @@ localStorage.removeItem("theme");
 ## Notes
 
 - The homepage locks to `100dvh` and hides overflow, so it never scrolls.
-- The nav is sticky and blurred on the projects page, flat on the homepage.
+- Projects are rows separated by rules, not cards in a grid.
 - Colors follow the OS light/dark preference automatically, with a nav toggle
   to override it.
