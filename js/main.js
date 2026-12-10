@@ -12,7 +12,10 @@
   if (current) {
     document.querySelectorAll(".nav-link").forEach(function (link) {
       var href = link.getAttribute("href") || "";
-      var target = href === "index.html" ? "home" : href.replace(".html", "");
+      // Normalise " /", "index.html", "/projects", "/projects.html" to a page id.
+      var path = href.split("#")[0].split("?")[0].replace(/\.html$/, "");
+      var target = path.replace(/^\/+|\/+$/g, "");
+      if (target === "" || target === "index") target = "home";
       if (target === current) {
         link.classList.add("is-active");
         link.setAttribute("aria-current", "page");

@@ -20,6 +20,37 @@ python3 -m http.server 8000
 
 Or open `index.html` directly in a browser.
 
+Note: internal links use clean URLs (`/`, `/projects`), which only Vercel
+resolves to `*.html` (see `vercel.json`). With a plain file server use
+`/projects.html`. For a local preview that behaves like production:
+
+```bash
+npx vercel dev
+```
+
+## Deploy (Vercel)
+
+Plain static site — no build step. Import the repo and use:
+
+| Setting | Value |
+|---|---|
+| Framework Preset | Other |
+| Root Directory | `./` |
+| Build Command | *(empty)* |
+| Output Directory | *(empty → repo root)* |
+| Install Command | *(empty)* |
+
+`vercel.json` enables `cleanUrls` (`/projects` instead of `/projects.html`),
+disables trailing slashes, and sets cache/security headers. `.vercelignore`
+keeps `.delta/` and this README out of the upload.
+
+CLI:
+
+```bash
+npx vercel        # preview
+npx vercel --prod # production
+```
+
 ## Customize
 
 - **Name / tagline:** the `.home-content` block in `index.html`.
